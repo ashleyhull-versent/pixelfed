@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Import;
 
-use App\ImportData;
-use App\ImportJob;
+use App\Models\ImportData;
+use App\Models\ImportJob;
 use App\Jobs\ImportPipeline\ImportInstagram;
 use Auth;
 use DB;

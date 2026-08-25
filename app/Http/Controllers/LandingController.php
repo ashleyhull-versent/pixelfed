@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\DirectoryProfile;
-use App\Profile;
+use App\Models\Profile;
 use Illuminate\Http\Request;
 
 class LandingController extends Controller

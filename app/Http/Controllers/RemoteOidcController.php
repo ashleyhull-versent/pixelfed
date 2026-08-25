@@ -7,7 +7,7 @@ use App\Rules\EmailNotBanned;
 use App\Rules\PixelfedUsername;
 use App\Services\EmailService;
 use App\Services\UserOidcService;
-use App\User;
+use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;

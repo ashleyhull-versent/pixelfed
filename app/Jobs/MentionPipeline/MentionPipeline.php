@@ -3,13 +3,13 @@
 namespace App\Jobs\MentionPipeline;
 
 use App\Jobs\PushNotificationPipeline\MentionPushNotifyPipeline;
-use App\Mention;
-use App\Notification;
+use App\Models\Mention;
+use App\Models\Notification;
 use App\Services\NotificationAppGatewayService;
 use App\Services\PushNotificationService;
 use App\Services\StatusService;
-use App\Status;
-use App\User;
+use App\Models\Status;
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -88,7 +88,7 @@ class MentionPipeline implements ShouldQueue
             ->whereActorId($actor->id)
             ->whereIn('action', ['mention', 'comment'])
             ->whereItemId($status->id)
-            ->whereItemType(\App\Status::class)
+            ->whereItemType(\App\Models\Status::class)
             ->count();
 
         if ($actor->id === $target || $exists !== 0) {
@@ -100,7 +100,7 @@ class MentionPipeline implements ShouldQueue
                 'profile_id' => $target,
                 'actor_id' => $actor->id,
                 'action' => 'mention',
-                'item_type' => \App\Status::class,
+                'item_type' => \App\Models\Status::class,
                 'item_id' => $status->id,
             ]
         );

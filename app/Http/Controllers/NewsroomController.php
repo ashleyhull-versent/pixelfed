@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Newsroom;
+use App\Models\Newsroom;
 use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redis;

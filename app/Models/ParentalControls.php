@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use App\Services\AccountService;
-use App\User;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -19,8 +19,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \App\User $parent
- * @property-read \App\User $child
+ * @property-read \App\Models\User $parent
+ * @property-read \App\Models\User $child
  */
 class ParentalControls extends Model
 {

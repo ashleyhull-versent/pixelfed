@@ -2,7 +2,7 @@
 
 namespace App\Jobs\ProfilePipeline;
 
-use App\Notification;
+use App\Models\Notification;
 use App\Services\NotificationService;
 use DB;
 use Illuminate\Bus\Batchable;

@@ -2,7 +2,7 @@
 
 namespace App\Util\Media;
 
-use App\Media;
+use App\Models\Media;
 use App\Services\StatusService;
 use Cache;
 use Intervention\Image\Encoders\JpegEncoder;

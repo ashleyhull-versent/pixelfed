@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\AccountInterstitial;
+use App\Models\AccountInterstitial;
 use App\Http\Resources\AdminSpamReport;
 use App\Jobs\AutospamPipeline\AutospamPretrainNonSpamPipeline;
 use App\Jobs\AutospamPipeline\AutospamPretrainPipeline;
 use App\Jobs\AutospamPipeline\AutospamUpdateCachedDataPipeline;
 use App\Models\AutospamCustomTokens;
-use App\Profile;
+use App\Models\Profile;
 use App\Services\AccountService;
 use App\Services\AutospamService;
 use App\Services\ConfigCacheService;
@@ -114,7 +114,7 @@ trait AdminAutospamController
 
     public function postAutospamTrainSpamApi(Request $request)
     {
-        $aiCount = AccountInterstitial::whereItemType(\App\Status::class)
+        $aiCount = AccountInterstitial::whereItemType(\App\Models\Status::class)
             ->whereIsSpam(true)
             ->count();
         abort_if($aiCount < 100, 422, 'You don\'t have enough data to pre-train against.');

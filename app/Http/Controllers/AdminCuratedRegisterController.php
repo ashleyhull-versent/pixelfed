@@ -8,7 +8,7 @@ use App\Mail\CuratedRegisterRequestDetailsFromUser;
 use App\Models\CuratedRegister;
 use App\Models\CuratedRegisterActivity;
 use App\Models\CuratedRegisterTemplate;
-use App\User;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;

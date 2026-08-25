@@ -1,8 +1,8 @@
 <?php
 
 use App\Models\ModeratedProfile;
-use App\ModLog;
-use App\Profile;
+use App\Models\ModLog;
+use App\Models\Profile;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -29,7 +29,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        $logs = ModLog::whereObjectType('App\Profile::class')->whereAction('admin.user.delete')->get();
+        $logs = ModLog::whereObjectType('App\Models\Profile::class')->whereAction('admin.user.delete')->get();
 
         foreach ($logs as $log) {
             $profile = Profile::withTrashed()->find($log->object_id);

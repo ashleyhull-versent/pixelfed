@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Stories;
 
-use App\DirectMessage;
-use App\Follower;
+use App\Models\DirectMessage;
+use App\Models\Follower;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\StoryView as StoryViewResource;
 use App\Jobs\StoryPipeline\StoryDelete;
@@ -11,14 +11,14 @@ use App\Jobs\StoryPipeline\StoryFanout;
 use App\Jobs\StoryPipeline\StoryReplyDeliver;
 use App\Jobs\StoryPipeline\StoryViewDeliver;
 use App\Models\Conversation;
-use App\Notification;
+use App\Models\Notification;
 use App\Services\AccountService;
 use App\Services\MediaPathService;
 use App\Services\StoryIndexService;
 use App\Services\StoryService;
-use App\Status;
-use App\Story;
-use App\StoryView;
+use App\Models\Status;
+use App\Models\Story;
+use App\Models\StoryView;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
@@ -726,7 +726,7 @@ class StoryApiV1Controller extends Controller
             $n->profile_id = $dm->to_id;
             $n->actor_id = $dm->from_id;
             $n->item_id = $dm->id;
-            $n->item_type = \App\DirectMessage::class;
+            $n->item_type = \App\Models\DirectMessage::class;
             $n->action = 'story:comment';
             $n->save();
         } else {

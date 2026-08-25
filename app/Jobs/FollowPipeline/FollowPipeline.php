@@ -2,14 +2,14 @@
 
 namespace App\Jobs\FollowPipeline;
 
-use App\Follower;
+use App\Models\Follower;
 use App\Jobs\PushNotificationPipeline\FollowPushNotifyPipeline;
-use App\Notification;
+use App\Models\Notification;
 use App\Services\AccountService;
 use App\Services\FollowerService;
 use App\Services\NotificationAppGatewayService;
 use App\Services\PushNotificationService;
-use App\User;
+use App\Models\User;
 use Cache;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -82,7 +82,7 @@ class FollowPipeline implements ShouldQueue
                 $notification->actor_id = $actor->id;
                 $notification->action = 'follow';
                 $notification->item_id = $target->id;
-                $notification->item_type = \App\Profile::class;
+                $notification->item_type = \App\Models\Profile::class;
                 $notification->save();
             } catch (\Exception $e) {
                 Log::error($e);

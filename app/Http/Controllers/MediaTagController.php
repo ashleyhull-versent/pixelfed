@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\MediaTag;
-use App\Notification;
+use App\Models\MediaTag;
+use App\Models\Notification;
 use App\Services\MediaTagService;
 use Illuminate\Http\Request;
 
@@ -41,7 +41,7 @@ class MediaTagController extends Controller
         if (! $tag) {
             return [];
         }
-        Notification::whereItemType(\App\MediaTag::class)
+        Notification::whereItemType(\App\Models\MediaTag::class)
             ->whereItemId($tag->id)
             ->whereProfileId($profile_id)
             ->whereAction('tagged')

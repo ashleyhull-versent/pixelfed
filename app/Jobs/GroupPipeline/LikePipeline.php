@@ -2,8 +2,8 @@
 
 namespace App\Jobs\GroupPipeline;
 
-use App\Like;
-use App\Notification;
+use App\Models\Like;
+use App\Models\Notification;
 use App\Services\StatusService;
 use App\Transformer\ActivityPub\Verb\Like as LikeTransformer;
 use App\Util\ActivityPub\Helpers;
@@ -69,7 +69,7 @@ class LikePipeline implements ShouldQueue
             ->whereActorId($actor->id)
             ->whereAction('group:like')
             ->whereItemId($status->id)
-            ->whereItemType(\App\Status::class)
+            ->whereItemType(\App\Models\Status::class)
             ->count();
 
         if ($actor->id === $status->profile_id || $exists !== 0) {
@@ -82,7 +82,7 @@ class LikePipeline implements ShouldQueue
             $notification->actor_id = $actor->id;
             $notification->action = 'group:like';
             $notification->item_id = $status->id;
-            $notification->item_type = \App\Status::class;
+            $notification->item_type = \App\Models\Status::class;
             $notification->save();
 
         } catch (\Exception $e) {

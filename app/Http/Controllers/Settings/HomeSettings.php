@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Settings;
 
-use App\AccountLog;
-use App\EmailVerification;
+use App\Models\AccountLog;
+use App\Models\EmailVerification;
 use App\Mail\PasswordChange;
-use App\Media;
+use App\Models\Media;
 use App\Services\AccountService;
 use App\Services\PronounService;
 use App\Util\Lexer\Autolink;
@@ -138,7 +138,7 @@ trait HomeSettings
         $log = new AccountLog;
         $log->user_id = $user->id;
         $log->item_id = $user->id;
-        $log->item_type = \App\User::class;
+        $log->item_type = \App\Models\User::class;
         $log->action = 'account.edit.password';
         $log->message = $revokeSessions
             ? 'Password changed and all sessions revoked'
@@ -193,7 +193,7 @@ trait HomeSettings
             $log = new AccountLog;
             $log->user_id = $user->id;
             $log->item_id = $user->id;
-            $log->item_type = \App\User::class;
+            $log->item_type = \App\Models\User::class;
             $log->action = 'account.edit.email';
             $log->message = 'Email changed';
             $log->link = null;

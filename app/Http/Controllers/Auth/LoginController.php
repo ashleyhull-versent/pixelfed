@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\AccountLog;
+use App\Models\AccountLog;
 use App\Http\Controllers\Controller;
 use App\Services\BouncerService;
-use App\User;
+use App\Models\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -104,7 +104,7 @@ class LoginController extends Controller
         $log = new AccountLog;
         $log->user_id = $user->id;
         $log->item_id = $user->id;
-        $log->item_type = \App\User::class;
+        $log->item_type = \App\Models\User::class;
         $log->action = 'auth.login';
         $log->message = 'Account Login';
         $log->link = null;

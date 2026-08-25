@@ -2,7 +2,7 @@
 
 namespace App\Jobs\ContactPipeline;
 
-use App\Contact;
+use App\Models\Contact;
 use App\Mail\ContactAdmin;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

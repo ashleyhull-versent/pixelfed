@@ -2,10 +2,10 @@
 
 namespace App\Util\ActivityPub;
 
-use App\DirectMessage;
-use App\Follower;
-use App\FollowRequest;
-use App\Instance;
+use App\Models\DirectMessage;
+use App\Models\Follower;
+use App\Models\FollowRequest;
+use App\Models\Instance;
 use App\Jobs\DeletePipeline\DeleteRemoteProfilePipeline;
 use App\Jobs\FollowPipeline\FollowPipeline;
 use App\Jobs\HomeFeedPipeline\FeedRemoveRemotePipeline;
@@ -20,13 +20,13 @@ use App\Jobs\StatusPipeline\RemoteStatusDelete;
 use App\Jobs\StatusPipeline\StatusRemoteUpdatePipeline;
 use App\Jobs\StoryPipeline\StoryExpire;
 use App\Jobs\StoryPipeline\StoryFetch;
-use App\Like;
-use App\Media;
+use App\Models\Like;
+use App\Models\Media;
 use App\Models\Conversation;
 use App\Models\PollVote;
 use App\Models\RemoteReport;
-use App\Notification;
-use App\Profile;
+use App\Models\Notification;
+use App\Models\Profile;
 use App\Services\AccountService;
 use App\Services\FollowerService;
 use App\Services\NotificationAppGatewayService;
@@ -37,11 +37,11 @@ use App\Services\RelationshipService;
 use App\Services\SanitizeService;
 use App\Services\StoryIndexService;
 use App\Services\UserFilterService;
-use App\Status;
-use App\Story;
-use App\StoryView;
-use App\User;
-use App\UserFilter;
+use App\Models\Status;
+use App\Models\Story;
+use App\Models\StoryView;
+use App\Models\User;
+use App\Models\UserFilter;
 use App\Util\ActivityPub\Validator\Accept as AcceptValidator;
 use App\Util\ActivityPub\Validator\Announce as AnnounceValidator;
 use App\Util\ActivityPub\Validator\Follow as FollowValidator;
@@ -541,7 +541,7 @@ class Inbox
 
         $nf = UserFilter::whereUserId($profile->id)
             ->whereFilterableId($actor->id)
-            ->whereFilterableType(\App\Profile::class)
+            ->whereFilterableType(\App\Models\Profile::class)
             ->whereFilterType('dm.mute')
             ->exists();
 
@@ -551,7 +551,7 @@ class Inbox
             $notification->actor_id = $actor->id;
             $notification->action = 'dm';
             $notification->item_id = $dm->id;
-            $notification->item_type = \App\DirectMessage::class;
+            $notification->item_type = \App\Models\DirectMessage::class;
             $notification->save();
 
             if (NotificationAppGatewayService::enabled()) {
@@ -682,7 +682,7 @@ class Inbox
                 'actor_id' => $actor->id,
                 'action' => 'share',
                 'item_id' => $parent->id,
-                'item_type' => \App\Status::class,
+                'item_type' => \App\Models\Status::class,
             ]
         );
 
@@ -821,7 +821,7 @@ class Inbox
                     }
                     $notifications = Notification::whereActorId($status->profile_id)
                         ->whereItemId($status->id)
-                        ->whereItemType(\App\Status::class)
+                        ->whereItemType(\App\Models\Status::class)
                         ->get();
                     foreach ($notifications as $notification) {
                         $notification->forceDelete();
@@ -959,7 +959,7 @@ class Inbox
                     ->whereActorId($profile->id)
                     ->whereAction('share')
                     ->whereItemId($status->id)
-                    ->whereItemType(\App\Status::class)
+                    ->whereItemType(\App\Models\Status::class)
                     ->get();
                 foreach ($notifications as $notification) {
                     $notification->forceDelete();
@@ -987,7 +987,7 @@ class Inbox
                     ->whereActorId($profile->id)
                     ->whereAction('follow')
                     ->whereItemId($following->id)
-                    ->whereItemType(\App\Profile::class)
+                    ->whereItemType(\App\Models\Profile::class)
                     ->get();
                 foreach ($notifications as $notification) {
                     $notification->forceDelete();
@@ -1021,7 +1021,7 @@ class Inbox
                     ->whereActorId($profile->id)
                     ->whereAction('like')
                     ->whereItemId($status->id)
-                    ->whereItemType(\App\Status::class)
+                    ->whereItemType(\App\Models\Status::class)
                     ->get();
 
                 foreach ($notifications as $notification) {
@@ -1207,7 +1207,7 @@ class Inbox
         $n->profile_id = $dm->to_id;
         $n->actor_id = $dm->from_id;
         $n->item_id = $dm->id;
-        $n->item_type = \App\DirectMessage::class;
+        $n->item_type = \App\Models\DirectMessage::class;
         $n->action = 'story:react';
         $n->save();
 
@@ -1327,7 +1327,7 @@ class Inbox
         $n->profile_id = $dm->to_id;
         $n->actor_id = $dm->from_id;
         $n->item_id = $dm->id;
-        $n->item_type = \App\DirectMessage::class;
+        $n->item_type = \App\Models\DirectMessage::class;
         $n->action = 'story:comment';
         $n->save();
 

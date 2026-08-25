@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Jobs\StatusPipeline\StatusDelete;
-use App\Status;
+use App\Models\Status;
 use DB;
 use Illuminate\Console\Command;
 

@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\InAppRegisterEmailVerify;
 use App\Models\AppRegister;
 use App\Services\AccountService;
-use App\User;
+use App\Models\User;
 use App\Util\Lexer\RestrictedNames;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;

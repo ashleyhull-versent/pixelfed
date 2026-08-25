@@ -5,7 +5,7 @@ namespace App\Console\Commands;
 use App\Jobs\StoryPipeline\StoryExpire;
 use App\Jobs\StoryPipeline\StoryRotateMedia;
 use App\Services\StoryService;
-use App\Story;
+use App\Models\Story;
 use Illuminate\Console\Command;
 
 class StoryGC extends Command

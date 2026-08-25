@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use App\Services\AccountService;
 use App\Services\StatusService;
-use App\Story;
+use App\Models\Story;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -41,11 +41,11 @@ class AdminReport extends JsonResource
             'created_at' => $this->created_at,
         ];
 
-        if ($this->object_id && $this->object_type === \App\Status::class) {
+        if ($this->object_id && $this->object_type === \App\Models\Status::class) {
             $res['status'] = StatusService::get($this->object_id, false);
         }
 
-        if ($this->object_id && $this->object_type === \App\Story::class) {
+        if ($this->object_id && $this->object_type === \App\Models\Story::class) {
             $story = Story::find($this->object_id);
             if ($story) {
                 $res['story'] = $story->toAdminEntity();

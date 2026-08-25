@@ -3,7 +3,7 @@
 namespace App\Util\Site;
 
 use App\Services\InstanceService;
-use App\User;
+use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 
 class Nodeinfo

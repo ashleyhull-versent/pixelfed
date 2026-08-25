@@ -2,10 +2,10 @@
 
 namespace App\Jobs\StatusPipeline;
 
-use App\Notification;
+use App\Models\Notification;
 use App\Services\NotificationService;
 use App\Services\StatusService;
-use App\Status;
+use App\Models\Status;
 use Cache;
 use DB;
 use Illuminate\Bus\Queueable;
@@ -90,7 +90,7 @@ class StatusReplyPipeline implements ShouldQueue
             ->whereActorId($actor->id)
             ->whereIn('action', ['mention', 'comment'])
             ->whereItemId($status->id)
-            ->whereItemType(\App\Status::class)
+            ->whereItemType(\App\Models\Status::class)
             ->count();
 
         if ($actor->id === $target || $exists !== 0) {
@@ -122,7 +122,7 @@ class StatusReplyPipeline implements ShouldQueue
                 $notification->actor_id = $actor->id;
                 $notification->action = 'comment';
                 $notification->item_id = $status->id;
-                $notification->item_type = \App\Status::class;
+                $notification->item_type = \App\Models\Status::class;
                 $notification->save();
 
                 NotificationService::setNotification($notification);

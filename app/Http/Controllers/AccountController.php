@@ -2,23 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\EmailVerification;
-use App\Follower;
-use App\FollowRequest;
+use App\Models\EmailVerification;
+use App\Models\Follower;
+use App\Models\FollowRequest;
 use App\Jobs\FollowPipeline\FollowAcceptPipeline;
 use App\Jobs\FollowPipeline\FollowPipeline;
 use App\Jobs\FollowPipeline\FollowRejectPipeline;
 use App\Mail\ConfirmEmail;
-use App\Notification;
-use App\Profile;
+use App\Models\Notification;
+use App\Models\Profile;
 use App\Services\AccountService;
 use App\Services\FollowerService;
 use App\Services\NotificationService;
 use App\Services\RelationshipService;
 use App\Services\UserFilterService;
 use App\Transformer\Api\Mastodon\v1\AccountTransformer;
-use App\User;
-use App\UserFilter;
+use App\Models\User;
+use App\Models\UserFilter;
 use Auth;
 use Cache;
 use Carbon\Carbon;
@@ -598,7 +598,7 @@ class AccountController extends Controller
         $limit = $request->input('limit') ?? 40;
 
         $mutes = UserFilter::whereUserId($user->profile_id)
-            ->whereFilterableType(\App\Profile::class)
+            ->whereFilterableType(\App\Models\Profile::class)
             ->whereFilterType('mute')
             ->simplePaginate($limit)
             ->pluck('filterable_id');
@@ -631,7 +631,7 @@ class AccountController extends Controller
 
         $blocked = UserFilter::select('filterable_id', 'filterable_type', 'filter_type', 'user_id')
             ->whereUserId($user->profile_id)
-            ->whereFilterableType(\App\Profile::class)
+            ->whereFilterableType(\App\Models\Profile::class)
             ->whereFilterType('block')
             ->simplePaginate($limit)
             ->pluck('filterable_id');

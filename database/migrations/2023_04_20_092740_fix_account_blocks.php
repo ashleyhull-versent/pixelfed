@@ -1,14 +1,14 @@
 <?php
 
-use App\Follower;
-use App\Notification;
-use App\Profile;
+use App\Models\Follower;
+use App\Models\Notification;
+use App\Models\Profile;
 use App\Services\AccountService;
 use App\Services\FollowerService;
 use App\Services\NotificationService;
 use App\Services\RelationshipService;
 use App\Services\UserFilterService;
-use App\UserFilter;
+use App\Models\UserFilter;
 use Illuminate\Database\Migrations\Migration;
 
 return new class extends Migration
@@ -19,7 +19,7 @@ return new class extends Migration
     public function up(): void
     {
         UserFilter::whereFilterType('block')
-            ->whereFilterableType(\App\Profile::class)
+            ->whereFilterableType(\App\Models\Profile::class)
             ->chunk(10, function ($filters) {
                 foreach ($filters as $filter) {
                     $actor = Profile::whereNull('status')->find($filter->user_id);

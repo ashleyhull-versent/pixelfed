@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Jobs\ReportPipeline\ReportNotifyAdminViaEmail;
 use App\Models\Group;
-use App\Profile;
-use App\Report;
-use App\Status;
+use App\Models\Profile;
+use App\Models\Report;
+use App\Models\Status;
 use Auth;
 use Illuminate\Http\Request;
 
@@ -150,10 +150,10 @@ class ReportController extends Controller
             case 'post':
             case 'comment':
                 $object = Status::findOrFail($object_id);
-                $object_type = \App\Status::class;
+                $object_type = \App\Models\Status::class;
                 $exists = Report::whereUserId(Auth::id())
                     ->whereObjectId($object->id)
-                    ->whereObjectType(\App\Status::class)
+                    ->whereObjectType(\App\Models\Status::class)
                     ->count();
 
                 $rpid = $object->profile_id;
@@ -161,10 +161,10 @@ class ReportController extends Controller
 
             case 'user':
                 $object = Profile::findOrFail($object_id);
-                $object_type = \App\Profile::class;
+                $object_type = \App\Models\Profile::class;
                 $exists = Report::whereUserId(Auth::id())
                     ->whereObjectId($object->id)
-                    ->whereObjectType(\App\Profile::class)
+                    ->whereObjectType(\App\Models\Profile::class)
                     ->count();
                 $rpid = $object->id;
                 break;

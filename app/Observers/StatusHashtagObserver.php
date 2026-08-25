@@ -5,7 +5,7 @@ namespace App\Observers;
 use App\Jobs\HomeFeedPipeline\HashtagInsertFanoutPipeline;
 use App\Jobs\HomeFeedPipeline\HashtagRemoveFanoutPipeline;
 use App\Services\StatusHashtagService;
-use App\StatusHashtag;
+use App\Models\StatusHashtag;
 use DB;
 use Illuminate\Contracts\Events\ShouldHandleEventsAfterCommit;
 

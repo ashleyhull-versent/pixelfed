@@ -2,24 +2,24 @@
 
 namespace App\Jobs\StatusPipeline;
 
-use App\AccountInterstitial;
-use App\Bookmark;
-use App\CollectionItem;
-use App\DirectMessage;
+use App\Models\AccountInterstitial;
+use App\Models\Bookmark;
+use App\Models\CollectionItem;
+use App\Models\DirectMessage;
 use App\Jobs\MediaPipeline\MediaDeletePipeline;
-use App\Like;
-use App\Media;
-use App\MediaTag;
-use App\Mention;
-use App\Notification;
-use App\Report;
+use App\Models\Like;
+use App\Models\Media;
+use App\Models\MediaTag;
+use App\Models\Mention;
+use App\Models\Notification;
+use App\Models\Report;
 use App\Services\CollectionService;
 use App\Services\NotificationService;
 use App\Services\StatusService;
-use App\Status;
-use App\StatusArchived;
-use App\StatusHashtag;
-use App\StatusView;
+use App\Models\Status;
+use App\Models\StatusArchived;
+use App\Models\StatusHashtag;
+use App\Models\StatusView;
 use App\Transformer\ActivityPub\Verb\DeleteNote;
 use App\Util\ActivityPub\HttpSignature;
 use Cache;
@@ -120,7 +120,7 @@ class StatusDelete implements ShouldQueue
 
         Bookmark::whereStatusId($status->id)->delete();
 
-        CollectionItem::whereObjectType(\App\Status::class)
+        CollectionItem::whereObjectType(\App\Models\Status::class)
             ->whereObjectId($status->id)
             ->get()
             ->each(function ($col) {
@@ -130,7 +130,7 @@ class StatusDelete implements ShouldQueue
 
         $dms = DirectMessage::whereStatusId($status->id)->get();
         foreach ($dms as $dm) {
-            $not = Notification::whereItemType(\App\DirectMessage::class)
+            $not = Notification::whereItemType(\App\Models\DirectMessage::class)
                 ->whereItemId($dm->id)
                 ->first();
             if ($not) {
@@ -143,7 +143,7 @@ class StatusDelete implements ShouldQueue
 
         $mediaTags = MediaTag::where('status_id', $status->id)->get();
         foreach ($mediaTags as $mtag) {
-            $not = Notification::whereItemType(\App\MediaTag::class)
+            $not = Notification::whereItemType(\App\Models\MediaTag::class)
                 ->whereItemId($mtag->id)
                 ->first();
             if ($not) {
@@ -154,11 +154,11 @@ class StatusDelete implements ShouldQueue
         }
         Mention::whereStatusId($status->id)->forceDelete();
 
-        Notification::whereItemType(\App\Status::class)
+        Notification::whereItemType(\App\Models\Status::class)
             ->whereItemId($status->id)
             ->forceDelete();
 
-        Report::whereObjectType(\App\Status::class)
+        Report::whereObjectType(\App\Models\Status::class)
             ->whereObjectId($status->id)
             ->delete();
 
@@ -167,7 +167,7 @@ class StatusDelete implements ShouldQueue
         StatusView::whereStatusId($status->id)->delete();
         Status::whereInReplyToId($status->id)->update(['in_reply_to_id' => null]);
 
-        AccountInterstitial::where('item_type', \App\Status::class)
+        AccountInterstitial::where('item_type', \App\Models\Status::class)
             ->where('item_id', $status->id)
             ->delete();
 

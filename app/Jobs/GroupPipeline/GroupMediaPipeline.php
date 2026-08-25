@@ -2,7 +2,7 @@
 
 namespace App\Jobs\GroupPipeline;
 
-use App\Media;
+use App\Models\Media;
 use App\Services\MediaStorageService;
 use Cache;
 use Illuminate\Bus\Queueable;

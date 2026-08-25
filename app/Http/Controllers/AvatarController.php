@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Avatar;
+use App\Models\Avatar;
 use App\Jobs\AvatarPipeline\AvatarOptimize;
 use Auth;
 use Cache;

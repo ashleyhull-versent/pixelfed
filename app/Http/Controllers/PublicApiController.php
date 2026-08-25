@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Follower;
-use App\Profile;
+use App\Models\Follower;
+use App\Models\Profile;
 use App\Services\AccountService;
 use App\Services\BookmarkService;
 use App\Services\FollowerService;
@@ -16,7 +16,7 @@ use App\Services\RelationshipService;
 use App\Services\SnowflakeService;
 use App\Services\StatusService;
 use App\Services\UserFilterService;
-use App\Status;
+use App\Models\Status;
 use App\Transformer\Api\StatusStatelessTransformer;
 use Auth;
 use Cache;

@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\UserOidcMapping;
 use App\Services\UserOidcService;
-use App\User;
+use App\Models\User;
 use Auth;
 use League\OAuth2\Client\Provider\GenericResourceOwner;
 use League\OAuth2\Client\Token\AccessToken;

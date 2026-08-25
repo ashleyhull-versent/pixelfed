@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use App\Jobs\CommentPipeline\CommentPipeline;
 use App\Jobs\StatusPipeline\NewStatusPipeline;
 use App\Services\StatusService;
-use App\Status;
+use App\Models\Status;
 use App\Transformer\Api\StatusTransformer;
-use App\UserFilter;
+use App\Models\UserFilter;
 use Auth;
 use DB;
 use Illuminate\Http\Request;
@@ -48,7 +48,7 @@ class CommentController extends Controller
         }
 
         $filtered = UserFilter::whereUserId($status->profile_id)
-            ->whereFilterableType(\App\Profile::class)
+            ->whereFilterableType(\App\Models\Profile::class)
             ->whereIn('filter_type', ['block'])
             ->whereFilterableId($profile->id)
             ->exists();

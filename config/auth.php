@@ -69,7 +69,7 @@ return [
         // Comment out or remove below for LDAP
         'users' => [
             'driver' => 'eloquent',
-            'model' => App\User::class,
+            'model' => App\Models\User::class,
         ],
 
         // Uncomment below for LDAP
@@ -78,7 +78,7 @@ return [
         // 	'model' => LdapRecord\Models\ActiveDirectory\User::class,
         // 	'rules' => [],
         // 	'database' => [
-        // 		'model' => App\User::class,
+        // 		'model' => App\Models\User::class,
         // 		'sync_passwords' => false,
         // 		'sync_attributes' => [
         // 			'name' => 'cn',

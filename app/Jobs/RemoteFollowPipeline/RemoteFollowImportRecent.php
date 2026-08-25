@@ -4,9 +4,9 @@ namespace App\Jobs\RemoteFollowPipeline;
 
 use App\Jobs\ImageOptimizePipeline\ImageThumbnail;
 use App\Jobs\StatusPipeline\NewStatusPipeline;
-use App\Media;
+use App\Models\Media;
 use App\Services\MediaPathService;
-use App\Status;
+use App\Models\Status;
 use App\Util\ActivityPub\Helpers;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;

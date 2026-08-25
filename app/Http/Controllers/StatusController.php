@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\AccountInterstitial;
+use App\Models\AccountInterstitial;
 use App\Jobs\SharePipeline\SharePipeline;
 use App\Jobs\SharePipeline\UndoSharePipeline;
 use App\Jobs\StatusPipeline\RemoteStatusDelete;
 use App\Jobs\StatusPipeline\StatusDelete;
-use App\Profile;
+use App\Models\Profile;
 use App\Services\AccountService;
 use App\Services\HashidService;
 use App\Services\ReblogService;
 use App\Services\StatusService;
-use App\Status;
-use App\StatusView;
+use App\Models\Status;
+use App\Models\StatusView;
 use App\Transformer\ActivityPub\Verb\Note;
 use App\Transformer\ActivityPub\Verb\Question;
 use App\Util\Media\License;
@@ -265,7 +265,7 @@ class StatusController extends Controller
             $ai->user_id = $status->profile->user_id;
             $ai->type = 'post.removed';
             $ai->view = 'account.moderation.post.removed';
-            $ai->item_type = \App\Status::class;
+            $ai->item_type = \App\Models\Status::class;
             $ai->item_id = $status->id;
             $ai->has_media = (bool) $media->count();
             $ai->blurhash = $media->count() ? $media->first()->blurhash : null;

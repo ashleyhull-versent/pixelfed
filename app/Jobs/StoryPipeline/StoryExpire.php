@@ -5,7 +5,7 @@ namespace App\Jobs\StoryPipeline;
 use App\Services\FollowerService;
 use App\Services\StoryIndexService;
 use App\Services\StoryService;
-use App\Story;
+use App\Models\Story;
 use App\Transformer\ActivityPub\Verb\DeleteStory;
 use App\Util\ActivityPub\HttpSignature;
 use GuzzleHttp\Client;

@@ -3,10 +3,10 @@
 namespace App\Jobs\SharePipeline;
 
 use App\Jobs\HomeFeedPipeline\FeedRemovePipeline;
-use App\Notification;
+use App\Models\Notification;
 use App\Services\ReblogService;
 use App\Services\StatusService;
-use App\Status;
+use App\Models\Status;
 use App\Transformer\ActivityPub\Verb\UndoAnnounce;
 use App\Util\ActivityPub\HttpSignature;
 use GuzzleHttp\Client;
@@ -54,7 +54,7 @@ class UndoSharePipeline implements ShouldQueue
                 ->whereActorId($status->profile_id)
                 ->whereAction('share')
                 ->whereItemId($status->reblog_of_id)
-                ->whereItemType(\App\Status::class)
+                ->whereItemType(\App\Models\Status::class)
                 ->first();
 
             if ($notification) {

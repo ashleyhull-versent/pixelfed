@@ -2,7 +2,7 @@
 
 namespace App\Transformer\Api;
 
-use App\Notification;
+use App\Models\Notification;
 use App\Services\AccountService;
 use App\Services\RelationshipService;
 use App\Services\StatusService;
@@ -27,11 +27,11 @@ class NotificationTransformer extends Fractal\TransformerAbstract
             }
         }
 
-        if ($n->item_id && $n->item_type == \App\Status::class) {
+        if ($n->item_id && $n->item_type == \App\Models\Status::class) {
             $res['status'] = StatusService::get($n->item_id, false);
         }
 
-        if ($n->item_id && $n->item_type == \App\ModLog::class) {
+        if ($n->item_id && $n->item_type == \App\Models\ModLog::class) {
             $ml = $n->item;
             if ($ml && $ml->object_uid) {
                 $res['modlog'] = [
@@ -41,7 +41,7 @@ class NotificationTransformer extends Fractal\TransformerAbstract
             }
         }
 
-        if ($n->item_id && $n->item_type == \App\MediaTag::class) {
+        if ($n->item_id && $n->item_type == \App\Models\MediaTag::class) {
             $ml = $n->item;
             if ($ml && $ml->tagged_username) {
                 $np = StatusService::get($ml->status_id, false);

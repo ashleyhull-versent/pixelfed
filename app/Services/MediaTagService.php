@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use App\MediaTag;
-use App\Notification;
+use App\Models\MediaTag;
+use App\Models\Notification;
 use Cache;
 use Illuminate\Support\Facades\Redis;
 
@@ -78,7 +78,7 @@ class MediaTagService
         $n->profile_id = $tag->profile_id;
         $n->actor_id = $p->id;
         $n->item_id = $tag->id;
-        $n->item_type = \App\MediaTag::class;
+        $n->item_type = \App\Models\MediaTag::class;
         $n->action = 'tagged';
         $n->save();
 

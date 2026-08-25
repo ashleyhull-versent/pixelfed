@@ -3,10 +3,10 @@
 namespace App\Jobs\SharePipeline;
 
 use App\Jobs\HomeFeedPipeline\FeedInsertPipeline;
-use App\Notification;
+use App\Models\Notification;
 use App\Services\ReblogService;
 use App\Services\StatusService;
-use App\Status;
+use App\Models\Status;
 use App\Transformer\ActivityPub\Verb\Announce;
 use App\Util\ActivityPub\HttpSignature;
 use GuzzleHttp\Client;
@@ -79,7 +79,7 @@ class SharePipeline implements ShouldQueue
                 'profile_id' => $target->id,
                 'actor_id' => $actor->id,
                 'action' => 'share',
-                'item_type' => \App\Status::class,
+                'item_type' => \App\Models\Status::class,
                 'item_id' => $status->reblog_of_id ?? $status->id,
             ]
         );

@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Media;
+use App\Models\Media;
 use App\Transformer\Api\MediaTransformer;
 use Cache;
 use Illuminate\Support\Arr;

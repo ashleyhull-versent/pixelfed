@@ -2,7 +2,7 @@
 
 namespace App\Observers;
 
-use App\Like;
+use App\Models\Like;
 use App\Services\LikeService;
 
 class LikeObserver

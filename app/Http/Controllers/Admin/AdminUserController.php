@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Jobs\DeletePipeline\DeleteAccountPipeline;
 use App\Mail\AdminMessage;
-use App\ModLog;
-use App\Profile;
+use App\Models\ModLog;
+use App\Models\Profile;
 use App\Services\AccountService;
 use App\Services\ModLogService;
-use App\User;
+use App\Models\User;
 use Cache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -134,7 +134,7 @@ trait AdminUserController
             ModLogService::boot()
                 ->objectUid($user->id)
                 ->objectId($user->id)
-                ->objectType('App\User::class')
+                ->objectType('App\Models\User::class')
                 ->user($request->user())
                 ->action('admin.user.edit')
                 ->metadata([
@@ -178,7 +178,7 @@ trait AdminUserController
         ModLogService::boot()
             ->objectUid($user->id)
             ->objectId($user->id)
-            ->objectType('App\User::class')
+            ->objectType('App\Models\User::class')
             ->user($request->user())
             ->action('admin.user.mail')
             ->metadata([
@@ -220,7 +220,7 @@ trait AdminUserController
         ModLogService::boot()
             ->objectUid($user->id)
             ->objectId($user->id)
-            ->objectType('App\User::class')
+            ->objectType('App\Models\User::class')
             ->user($request->user())
             ->message($msg)
             ->accessLevel('admin')
@@ -262,7 +262,7 @@ trait AdminUserController
         ModLogService::boot()
             ->objectUid($user->id)
             ->objectId($user->id)
-            ->objectType('App\User::class')
+            ->objectType('App\Models\User::class')
             ->user($request->user())
             ->action('admin.user.delete')
             ->accessLevel('admin')
@@ -315,7 +315,7 @@ trait AdminUserController
         ModLogService::boot()
             ->objectUid($profile->user_id)
             ->objectId($profile->user_id)
-            ->objectType('App\User::class')
+            ->objectType('App\Models\User::class')
             ->user($request->user())
             ->action('admin.user.moderate')
             ->metadata([

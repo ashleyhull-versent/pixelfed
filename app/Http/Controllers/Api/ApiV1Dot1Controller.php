@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\AccountLog;
-use App\EmailVerification;
-use App\Follower;
+use App\Models\AccountLog;
+use App\Models\EmailVerification;
+use App\Models\Follower;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\StatusController;
 use App\Http\Resources\StatusStateless;
@@ -16,10 +16,10 @@ use App\Jobs\StatusPipeline\StatusDelete;
 use App\Jobs\VideoPipeline\VideoThumbnail;
 use App\Mail\ConfirmAppEmail;
 use App\Mail\PasswordChange;
-use App\Media;
-use App\Place;
-use App\Profile;
-use App\Report;
+use App\Models\Media;
+use App\Models\Place;
+use App\Models\Profile;
+use App\Models\Report;
 use App\Rules\ExpoPushTokenRule;
 use App\Services\AccountService;
 use App\Services\BouncerService;
@@ -36,11 +36,11 @@ use App\Services\SanitizeService;
 use App\Services\StatusService;
 use App\Services\UserRoleService;
 use App\Services\UserStorageService;
-use App\Status;
-use App\StatusArchived;
-use App\Story;
-use App\User;
-use App\UserSetting;
+use App\Models\Status;
+use App\Models\StatusArchived;
+use App\Models\Story;
+use App\Models\User;
+use App\Models\UserSetting;
 use App\Util\Lexer\RestrictedNames;
 use Cache;
 use DB;
@@ -126,10 +126,10 @@ class ApiV1Dot1Controller extends Controller
                 if (! $object) {
                     return $this->error('Invalid object id', 400, ['error_code' => 'ERROR_INVALID_OBJECT_ID']);
                 }
-                $object_type = \App\Status::class;
+                $object_type = \App\Models\Status::class;
                 $exists = Report::whereUserId($user->id)
                     ->whereObjectId($object->id)
-                    ->whereObjectType(\App\Status::class)
+                    ->whereObjectType(\App\Models\Status::class)
                     ->count();
 
                 $rpid = $object->profile_id;
@@ -140,10 +140,10 @@ class ApiV1Dot1Controller extends Controller
                 if (! $object) {
                     return $this->error('Invalid object id', 400, ['error_code' => 'ERROR_INVALID_OBJECT_ID']);
                 }
-                $object_type = \App\Profile::class;
+                $object_type = \App\Models\Profile::class;
                 $exists = Report::whereUserId($user->id)
                     ->whereObjectId($object->id)
-                    ->whereObjectType(\App\Profile::class)
+                    ->whereObjectType(\App\Models\Profile::class)
                     ->count();
                 $rpid = $object->id;
                 break;
@@ -159,10 +159,10 @@ class ApiV1Dot1Controller extends Controller
                 if (! Follower::whereProfileId($user->profile_id)->whereFollowingId($object->profile_id)->exists()) {
                     return $this->error('Invalid object id', 400, ['error_code' => 'ERROR_INVALID_OBJECT_ID']);
                 }
-                $object_type = \App\Story::class;
+                $object_type = \App\Models\Story::class;
                 $exists = Report::whereUserId($user->id)
                     ->whereObjectId($object->id)
-                    ->whereObjectType(\App\Story::class)
+                    ->whereObjectType(\App\Models\Story::class)
                     ->count();
 
                 $rpid = $object->profile_id;
@@ -313,7 +313,7 @@ class ApiV1Dot1Controller extends Controller
         $log = new AccountLog;
         $log->user_id = $user->id;
         $log->item_id = $user->id;
-        $log->item_type = \App\User::class;
+        $log->item_type = \App\Models\User::class;
         $log->action = 'account.edit.password';
         $log->message = 'Password changed';
         $log->link = null;

@@ -1,8 +1,8 @@
 <?php
 
-use App\Bookmark;
+use App\Models\Bookmark;
 use App\Services\FollowerService;
-use App\Status;
+use App\Models\Status;
 use Illuminate\Database\Migrations\Migration;
 
 return new class extends Migration
