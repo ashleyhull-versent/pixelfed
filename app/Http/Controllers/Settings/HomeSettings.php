@@ -128,7 +128,7 @@ trait HomeSettings
 
         $user = $request->user();
 
-        if (!password_verify($current, $user->password)) {
+        if (! password_verify($current, $user->password)) {
             return redirect()->back()->with('error', 'There was an error with your request! Please try again.');
         }
 

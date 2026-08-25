@@ -72,7 +72,7 @@ class ProfileMigrationStoreRequest extends FormRequest
         }
         $curAcctUrl = $this->user()->profile->permalink();
         $aka = (array) $pr['alsoKnownAs'];
-        
+
         if (empty($aka) || ! in_array($curAcctUrl, $aka)) {
             return 'The new account does not contain an alias to your current account.';
         }
