@@ -3,8 +3,8 @@
 namespace App\Jobs\GroupPipeline;
 
 use App\Models\GroupInvitation;
-use App\Notification;
-use App\Profile;
+use App\Models\Notification;
+use App\Models\Profile;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -47,7 +47,7 @@ class GroupMemberInvite implements ShouldQueue
         $notification->actor_id = $actor->id;
         $notification->action = 'group:invite';
         $notification->item_id = $invite->group_id;
-        $notification->item_type = 'App\Models\Group';
+        $notification->item_type = \App\Models\Group::class;
         $notification->save();
     }
 }

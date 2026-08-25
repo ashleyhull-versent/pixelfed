@@ -10,14 +10,14 @@
 	<div class="col-12 col-md-3 mb-3">
 		<div class="card border bg-primary text-white rounded-pill shadow">
 			<div class="card-body pl-4 ml-3">
-				<p class="h1 font-weight-bold mb-1" style="font-weight: 700">{{App\AccountInterstitial::whereNull('appeal_handled_at')->whereNotNull('appeal_requested_at')->count()}}</p>
+				<p class="h1 font-weight-bold mb-1" style="font-weight: 700">{{App\Models\AccountInterstitial::whereNull('appeal_handled_at')->whereNotNull('appeal_requested_at')->count()}}</p>
 				<p class="lead mb-0 font-weight-lighter">active appeals</p>				
 			</div>
 		</div>
 
 		<div class="mt-3 card border bg-warning text-dark rounded-pill shadow">
 			<div class="card-body pl-4 ml-3">
-				<p class="h1 font-weight-bold mb-1" style="font-weight: 700">{{App\AccountInterstitial::whereNotNull('appeal_handled_at')->whereNotNull('appeal_requested_at')->count()}}</p>
+				<p class="h1 font-weight-bold mb-1" style="font-weight: 700">{{App\Models\AccountInterstitial::whereNotNull('appeal_handled_at')->whereNotNull('appeal_requested_at')->count()}}</p>
 				<p class="lead mb-0 font-weight-lighter">closed appeals</p>				
 			</div>
 		</div>

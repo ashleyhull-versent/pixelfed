@@ -6,7 +6,7 @@ use App\Models\ConfigCache;
 use App\Services\AccountService;
 use App\Services\InstanceService;
 use App\Services\StatusService;
-use App\User;
+use App\Models\User;
 use Cache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;

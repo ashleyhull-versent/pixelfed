@@ -13,7 +13,7 @@ use App\Services\ProfileService;
 use App\Services\StatusHashtagService;
 use App\Services\StatusMentionService;
 use App\Services\StatusService;
-use App\Status;
+use App\Models\Status;
 use App\Util\Lexer\Autolink;
 use League\Fractal;
 

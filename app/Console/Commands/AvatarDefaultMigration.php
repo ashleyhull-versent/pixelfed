@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Avatar;
+use App\Models\Avatar;
 use Cache;
 use DB;
 use Illuminate\Console\Command;

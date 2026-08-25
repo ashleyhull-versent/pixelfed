@@ -10,9 +10,9 @@ use App\Http\Controllers\Settings\RelationshipSettings;
 use App\Http\Controllers\Settings\SecuritySettings;
 use App\Jobs\DeletePipeline\DeleteAccountPipeline;
 use App\Jobs\MediaPipeline\MediaSyncLicensePipeline;
-use App\ProfileSponsor;
+use App\Models\ProfileSponsor;
 use App\Services\AccountService;
-use App\UserSetting;
+use App\Models\UserSetting;
 use Auth;
 use Cache;
 use Carbon\Carbon;
@@ -133,11 +133,11 @@ class SettingsController extends Controller
         $user = Auth::user();
         abort_if(! config('pixelfed.account_deletion'), 403);
         abort_if($user->is_admin, 403);
-    
+
         $this->validate($request, [
             'confirm' => 'required|accepted',
         ]);
-    
+
         $profile = $user->profile;
         $ts = Carbon::now()->addMonth();
         $user->email = $user->id;

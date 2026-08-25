@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Settings;
 
-use App\Follower;
-use App\Profile;
+use App\Models\Follower;
+use App\Models\Profile;
 use App\Services\AccountService;
 use App\Services\RelationshipService;
-use App\UserFilter;
+use App\Models\UserFilter;
 use Auth;
 use Cache;
 use DB;
@@ -133,7 +133,7 @@ trait PrivacySettings
         DB::transaction(function () use ($fid, $pid) {
             $filter = UserFilter::whereUserId($pid)
                 ->whereFilterableId($fid)
-                ->whereFilterableType('App\Profile')
+                ->whereFilterableType(\App\Models\Profile::class)
                 ->whereFilterType('mute')
                 ->firstOrFail();
             $filter->delete();
@@ -162,7 +162,7 @@ trait PrivacySettings
         DB::transaction(function () use ($fid, $pid) {
             $filter = UserFilter::whereUserId($pid)
                 ->whereFilterableId($fid)
-                ->whereFilterableType('App\Profile')
+                ->whereFilterableType(\App\Models\Profile::class)
                 ->whereFilterType('block')
                 ->firstOrFail();
             $filter->delete();

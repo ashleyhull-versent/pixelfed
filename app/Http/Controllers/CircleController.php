@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Circle;
+use App\Models\Circle;
 use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;

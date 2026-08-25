@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Collection;
-use App\CollectionItem;
-use App\Hashtag;
+use App\Models\Collection;
+use App\Models\CollectionItem;
+use App\Models\Hashtag;
 use App\Jobs\ImageOptimizePipeline\ImageOptimize;
 use App\Jobs\StatusPipeline\NewStatusPipeline;
 use App\Jobs\VideoPipeline\VideoThumbnail;
-use App\Media;
-use App\MediaTag;
+use App\Models\Media;
+use App\Models\MediaTag;
 use App\Models\Poll;
-use App\Notification;
-use App\Profile;
+use App\Models\Notification;
+use App\Models\Profile;
 use App\Services\AccountService;
 use App\Services\CollectionService;
 use App\Services\MediaBlocklistService;
@@ -23,9 +23,9 @@ use App\Services\PlaceService;
 use App\Services\SnowflakeService;
 use App\Services\UserRoleService;
 use App\Services\UserStorageService;
-use App\Status;
+use App\Models\Status;
 use App\Transformer\Api\MediaTransformer;
-use App\UserFilter;
+use App\Models\UserFilter;
 use App\Util\Media\Filter;
 use App\Util\Media\License;
 use Auth;
@@ -260,7 +260,7 @@ class ComposeController extends Controller
 
         abort_if($user->has_roles && ! UserRoleService::can('can-post', $user->id), 403, 'Invalid permissions for this action');
 
-        $blocked = UserFilter::whereFilterableType('App\Profile')
+        $blocked = UserFilter::whereFilterableType(\App\Models\Profile::class)
             ->whereFilterType('block')
             ->whereFilterableId($request->user()->profile_id)
             ->pluck('user_id');
@@ -326,7 +326,7 @@ class ComposeController extends Controller
         if (! $tag) {
             return [];
         }
-        Notification::whereItemType('App\MediaTag')
+        Notification::whereItemType(\App\Models\MediaTag::class)
             ->whereItemId($tag->id)
             ->whereProfileId($profile_id)
             ->whereAction('tagged')
@@ -440,7 +440,7 @@ class ComposeController extends Controller
             return [];
         }
 
-        $blocked = UserFilter::whereFilterableType('App\Profile')
+        $blocked = UserFilter::whereFilterableType(\App\Models\Profile::class)
             ->whereFilterType('block')
             ->whereFilterableId($request->user()->profile_id)
             ->pluck('user_id')
@@ -662,7 +662,7 @@ class ComposeController extends Controller
                     $count = $collection->items()->count();
                     CollectionItem::firstOrCreate([
                         'collection_id' => $collection->id,
-                        'object_type' => 'App\Status',
+                        'object_type' => \App\Models\Status::class,
                         'object_id' => $status->id,
                     ], [
                         'order' => $count,

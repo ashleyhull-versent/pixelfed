@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Hashtag;
+use App\Models\Hashtag;
 use App\Http\Resources\AdminHashtag;
 use App\Services\TrendingHashtagService;
-use App\StatusHashtag;
+use App\Models\StatusHashtag;
 use Illuminate\Http\Request;
 
 trait AdminHashtagsController

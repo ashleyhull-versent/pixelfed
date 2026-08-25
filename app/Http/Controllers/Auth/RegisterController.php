@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Services\BouncerService;
 use App\Services\EmailService;
-use App\User;
+use App\Models\User;
 use App\Util\Lexer\RestrictedNames;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Auth\RegistersUsers;
@@ -151,7 +151,7 @@ class RegisterController extends Controller
      * Create a new user instance after a valid registration.
      *
      *
-     * @return \App\User
+     * @return \App\Models\User
      */
     public function create(array $data)
     {

@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\AccountInterstitial;
-use App\Bookmark;
-use App\DirectMessage;
-use App\DiscoverCategory;
-use App\Follower;
+use App\Models\AccountInterstitial;
+use App\Models\Bookmark;
+use App\Models\DirectMessage;
+use App\Models\DiscoverCategory;
+use App\Models\Follower;
 use App\Jobs\ModPipeline\HandleSpammerPipeline;
-use App\Profile;
+use App\Models\Profile;
 use App\Services\BookmarkService;
 use App\Services\DiscoverService;
 use App\Services\FollowerService;
@@ -16,9 +16,9 @@ use App\Services\ModLogService;
 use App\Services\PublicTimelineService;
 use App\Services\StatusService;
 use App\Services\UserFilterService;
-use App\Status; // StatusMediaContainerTransformer,
+use App\Models\Status; // StatusMediaContainerTransformer,
 use App\Transformer\Api\StatusTransformer;
-use App\User;
+use App\Models\User;
 use Auth;
 use Cache;
 use Illuminate\Http\Request;
@@ -107,6 +107,7 @@ class InternalApiController extends Controller
                     return $user && ($s->profile_id === $user->profile_id
                         || FollowerService::follows($user->profile_id, $s->profile_id));
                 }
+
                 return false;
             })->take($limit);
         $resource = new Fractal\Resource\Collection($children, new StatusTransformer);
@@ -169,7 +170,7 @@ class InternalApiController extends Controller
                     ->user(Auth::user())
                     ->objectUid($status->profile->user_id)
                     ->objectId($status->id)
-                    ->objectType('App\Status::class')
+                    ->objectType('App\Models\Status::class')
                     ->action('admin.status.moderate')
                     ->metadata([
                         'action' => 'cw',
@@ -184,7 +185,7 @@ class InternalApiController extends Controller
                     $ai->user_id = $status->profile->user_id;
                     $ai->type = 'post.cw';
                     $ai->view = 'account.moderation.post.cw';
-                    $ai->item_type = 'App\Status';
+                    $ai->item_type = \App\Models\Status::class;
                     $ai->item_id = $status->id;
                     $ai->has_media = (bool) $media->count();
                     $ai->blurhash = $media->count() ? $media->first()->blurhash : null;
@@ -214,7 +215,7 @@ class InternalApiController extends Controller
                     ->user(Auth::user())
                     ->objectUid($status->profile->user_id)
                     ->objectId($status->id)
-                    ->objectType('App\Status::class')
+                    ->objectType('App\Models\Status::class')
                     ->action('admin.status.moderate')
                     ->metadata([
                         'action' => 'remove_cw',
@@ -226,7 +227,7 @@ class InternalApiController extends Controller
                     $ai = AccountInterstitial::whereUserId($status->profile->user_id)
                         ->whereType('post.cw')
                         ->whereItemId($status->id)
-                        ->whereItemType('App\Status')
+                        ->whereItemType(\App\Models\Status::class)
                         ->first();
                     $ai->delete();
                 }
@@ -240,7 +241,7 @@ class InternalApiController extends Controller
                     ->user(Auth::user())
                     ->objectUid($status->profile->user_id)
                     ->objectId($status->id)
-                    ->objectType('App\Status::class')
+                    ->objectType('App\Models\Status::class')
                     ->action('admin.status.moderate')
                     ->metadata([
                         'action' => 'unlist',
@@ -255,7 +256,7 @@ class InternalApiController extends Controller
                     $ai->user_id = $status->profile->user_id;
                     $ai->type = 'post.unlist';
                     $ai->view = 'account.moderation.post.unlist';
-                    $ai->item_type = 'App\Status';
+                    $ai->item_type = \App\Models\Status::class;
                     $ai->item_id = $status->id;
                     $ai->has_media = (bool) $media->count();
                     $ai->blurhash = $media->count() ? $media->first()->blurhash : null;
@@ -284,7 +285,7 @@ class InternalApiController extends Controller
                     ->user(Auth::user())
                     ->objectUid($status->profile->user_id)
                     ->objectId($status->id)
-                    ->objectType('App\User::class')
+                    ->objectType('App\Models\User::class')
                     ->action('admin.status.moderate')
                     ->metadata([
                         'action' => 'spammer',
@@ -338,9 +339,9 @@ class InternalApiController extends Controller
             'only_media' => 'nullable',
             'pinned' => 'nullable',
             'exclude_replies' => 'nullable',
-            'max_id' => 'nullable|integer|min:0|max:' . PHP_INT_MAX,
-            'since_id' => 'nullable|integer|min:0|max:' . PHP_INT_MAX,
-            'min_id' => 'nullable|integer|min:0|max:' . PHP_INT_MAX,
+            'max_id' => 'nullable|integer|min:0|max:'.PHP_INT_MAX,
+            'since_id' => 'nullable|integer|min:0|max:'.PHP_INT_MAX,
+            'min_id' => 'nullable|integer|min:0|max:'.PHP_INT_MAX,
             'limit' => 'nullable|integer|min:1|max:24',
         ]);
 
@@ -358,7 +359,7 @@ class InternalApiController extends Controller
                 return response()->json([]);
             }
             $pid = Auth::user()->profile->id;
-            $following = Cache::remember('profile:following:' . $pid, now()->addMinutes(1440), function () use ($pid) {
+            $following = Cache::remember('profile:following:'.$pid, now()->addMinutes(1440), function () use ($pid) {
                 $following = Follower::whereProfileId($pid)->pluck('following_id');
 
                 return $following->push($pid)->toArray();
@@ -367,7 +368,7 @@ class InternalApiController extends Controller
         } else {
             if (Auth::check()) {
                 $pid = Auth::user()->profile->id;
-                $following = Cache::remember('profile:following:' . $pid, now()->addMinutes(1440), function () use ($pid) {
+                $following = Cache::remember('profile:following:'.$pid, now()->addMinutes(1440), function () use ($pid) {
                     $following = Follower::whereProfileId($pid)->pluck('following_id');
 
                     return $following->push($pid)->toArray();
@@ -411,12 +412,12 @@ class InternalApiController extends Controller
 
     public function remoteProfile(Request $request, $id)
     {
-        return redirect('/i/web/profile/' . $id);
+        return redirect('/i/web/profile/'.$id);
     }
 
     public function remoteStatus(Request $request, $profileId, $statusId)
     {
-        return redirect('/i/web/post/' . $statusId);
+        return redirect('/i/web/post/'.$statusId);
     }
 
     public function requestEmailVerification(Request $request)

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Page;
+use App\Models\Page;
 use Cache;
 use Illuminate\Http\Request;
 use View;

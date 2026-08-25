@@ -6,7 +6,7 @@ use App\Models\Poll;
 use App\Models\PollVote;
 use App\Services\FollowerService;
 use App\Services\PollService;
-use App\Status;
+use App\Models\Status;
 use Illuminate\Http\Request;
 
 class PollController extends Controller

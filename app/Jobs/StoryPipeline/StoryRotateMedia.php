@@ -3,7 +3,7 @@
 namespace App\Jobs\StoryPipeline;
 
 use App\Services\StoryIndexService;
-use App\Story;
+use App\Models\Story;
 use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

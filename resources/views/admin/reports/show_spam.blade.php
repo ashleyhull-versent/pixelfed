@@ -66,13 +66,13 @@
 			</div>
 			<div class="card-body">
 				<p class="">
-					Open Appeals: <span class="font-weight-bold">{{App\AccountInterstitial::whereUserId($appeal->user_id)->whereNotNull('appeal_requested_at')->whereNull('appeal_handled_at')->count()}}</span>
+					Open Appeals: <span class="font-weight-bold">{{App\Models\AccountInterstitial::whereUserId($appeal->user_id)->whereNotNull('appeal_requested_at')->whereNull('appeal_handled_at')->count()}}</span>
 				</p>
 				<p class="">
-					Total Appeals: <span class="font-weight-bold">{{App\AccountInterstitial::whereUserId($appeal->user_id)->whereNotNull('appeal_requested_at')->count()}}</span>
+					Total Appeals: <span class="font-weight-bold">{{App\Models\AccountInterstitial::whereUserId($appeal->user_id)->whereNotNull('appeal_requested_at')->count()}}</span>
 				</p>
 				<p class="">
-					Total Warnings: <span class="font-weight-bold">{{App\AccountInterstitial::whereUserId($appeal->user_id)->count()}}</span>
+					Total Warnings: <span class="font-weight-bold">{{App\Models\AccountInterstitial::whereUserId($appeal->user_id)->count()}}</span>
 				</p>
 				<p class="">
 					Status Count: <span class="font-weight-bold">{{$appeal->user->statuses()->count()}}</span>

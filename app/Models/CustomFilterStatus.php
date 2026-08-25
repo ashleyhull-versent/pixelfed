@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Status;
+use App\Models\Status;
 use Illuminate\Database\Eloquent\Model;
 
 class CustomFilterStatus extends Model

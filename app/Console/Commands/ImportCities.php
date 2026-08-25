@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Place;
+use App\Models\Place;
 use DB;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;

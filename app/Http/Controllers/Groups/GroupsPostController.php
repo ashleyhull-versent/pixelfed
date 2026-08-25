@@ -8,12 +8,12 @@ use App\Jobs\GroupsPipeline\ImageS3UploadPipeline;
 use App\Jobs\GroupsPipeline\NewPostPipeline;
 use App\Jobs\StatusPipeline\StatusDelete;
 use App\Jobs\VideoPipeline\VideoThumbnail;
-use App\Media;
+use App\Models\Media;
 use App\Models\Group;
 use App\Models\GroupLike;
 use App\Models\GroupMedia;
 use App\Models\GroupPost;
-use App\Profile;
+use App\Models\Profile;
 use App\Services\Groups\GroupFeedService;
 use App\Services\Groups\GroupMediaService;
 use App\Services\Groups\GroupPostService;
@@ -35,7 +35,7 @@ class GroupsPostController extends Controller
     {
         $this->validate($request, [
             'group_id' => 'required|exists:groups,id',
-            'caption' => 'sometimes|string|max:' . config_cache('pixelfed.max_caption_length'),
+            'caption' => 'sometimes|string|max:'.config_cache('pixelfed.max_caption_length'),
             'pollOptions' => 'sometimes|array|min:1|max:4',
         ]);
 
@@ -107,7 +107,7 @@ class GroupsPostController extends Controller
         }
         if ($type == 'video') {
             $video = $request->file('video');
-            $storagePath = 'public/g/' . $group->id . '/p/' . $status->id;
+            $storagePath = 'public/g/'.$group->id.'/p/'.$status->id;
             $path = $video->storePublicly($storagePath);
             $hash = \hash_file('sha256', $video);
 
@@ -139,7 +139,7 @@ class GroupsPostController extends Controller
 
         $s = GroupPostService::get($status->group_id, $status->id);
         GroupFeedService::add($group->id, $gp->id);
-        Cache::forget('groups:self:feed:' . $pid);
+        Cache::forget('groups:self:feed:'.$pid);
 
         $s['pf_type'] = $type;
         $s['visibility'] = 'public';

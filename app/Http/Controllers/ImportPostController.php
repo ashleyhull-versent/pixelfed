@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Follower;
+use App\Models\Follower;
 use App\Http\Resources\ImportStatus;
 use App\Models\ImportPost;
 use App\Services\ImportService;
-use App\User;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class ImportPostController extends Controller

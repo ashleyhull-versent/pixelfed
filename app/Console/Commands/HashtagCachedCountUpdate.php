@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Hashtag;
+use App\Models\Hashtag;
 use DB;
 use Illuminate\Console\Command;
 

@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Collection;
-use App\CollectionItem;
+use App\Models\Collection;
+use App\Models\CollectionItem;
 use App\Services\AccountService;
 use App\Services\CollectionService;
 use App\Services\FollowerService;
 use App\Services\StatusService;
-use App\Status;
+use App\Models\Status;
 use Auth;
 use Illuminate\Http\Request;
 
@@ -155,7 +155,7 @@ class CollectionController extends Controller
 
         $item = CollectionItem::firstOrCreate([
             'collection_id' => $collection->id,
-            'object_type' => 'App\Status',
+            'object_type' => \App\Models\Status::class,
             'object_id' => $status->id,
         ], [
             'order' => $count,
@@ -294,7 +294,7 @@ class CollectionController extends Controller
             ->findOrFail($postId);
 
         $item = CollectionItem::whereCollectionId($collection->id)
-            ->whereObjectType('App\Status')
+            ->whereObjectType(\App\Models\Status::class)
             ->whereObjectId($status->id)
             ->firstOrFail();
 

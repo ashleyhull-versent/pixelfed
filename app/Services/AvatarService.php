@@ -2,9 +2,9 @@
 
 namespace App\Services;
 
-use App\Avatar;
+use App\Models\Avatar;
 use App\Jobs\AvatarPipeline\AvatarStorageLargePurge;
-use App\Profile;
+use App\Models\Profile;
 use Cache;
 use Exception;
 use Illuminate\Support\Str;

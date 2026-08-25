@@ -4,7 +4,7 @@ namespace App\Transformer\ActivityPub;
 
 use App\Services\MediaService;
 use App\Services\StatusService;
-use App\Status;
+use App\Models\Status;
 use App\Util\Lexer\Autolink;
 use League\Fractal;
 

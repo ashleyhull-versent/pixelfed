@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Status;
+use App\Models\Status;
 use App\Transformer\Api\StatusTimelineTransformer;
-use App\UserFilter;
+use App\Models\UserFilter;
 use Auth;
 use Cache;
 use Illuminate\Http\Request;
@@ -72,7 +72,7 @@ class TimelineController extends Controller
         });
 
         $filtered = UserFilter::whereUserId($user->profile_id)
-            ->whereFilterableType('App\Profile')
+            ->whereFilterableType(\App\Models\Profile::class)
             ->whereIn('filter_type', ['mute', 'block'])
             ->pluck('filterable_id')->toArray();
 

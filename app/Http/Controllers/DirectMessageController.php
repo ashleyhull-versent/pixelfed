@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\DirectMessage;
+use App\Models\DirectMessage;
 use App\Jobs\DirectPipeline\DirectDeletePipeline;
 use App\Jobs\DirectPipeline\DirectDeliverPipeline;
 use App\Jobs\StatusPipeline\StatusDelete;
-use App\Media;
+use App\Models\Media;
 use App\Models\Conversation;
-use App\Notification;
-use App\Profile;
+use App\Models\Notification;
+use App\Models\Profile;
 use App\Services\AccountService;
 use App\Services\FollowerService;
 use App\Services\MediaBlocklistService;
@@ -20,8 +20,8 @@ use App\Services\UserFilterService;
 use App\Services\UserRoleService;
 use App\Services\UserStorageService;
 use App\Services\WebfingerService;
-use App\Status;
-use App\UserFilter;
+use App\Models\Status;
+use App\Models\UserFilter;
 use App\Util\ActivityPub\Helpers;
 use App\Util\Lexer\Autolink;
 use Illuminate\Http\Request;
@@ -208,7 +208,7 @@ class DirectMessageController extends Controller
 
         $nf = UserFilter::whereUserId($recipient->id)
             ->whereFilterableId($profile->id)
-            ->whereFilterableType('App\Profile')
+            ->whereFilterableType(\App\Models\Profile::class)
             ->whereFilterType('dm.mute')
             ->exists();
 
@@ -218,7 +218,7 @@ class DirectMessageController extends Controller
             $notification->actor_id = $profile->id;
             $notification->action = 'dm';
             $notification->item_id = $dm->id;
-            $notification->item_type = "App\DirectMessage";
+            $notification->item_type = \App\Models\DirectMessage::class;
             $notification->save();
         }
 
@@ -574,7 +574,7 @@ class DirectMessageController extends Controller
             $q = mb_substr($q, 1);
         }
 
-        $blocked = UserFilter::whereFilterableType('App\Profile')
+        $blocked = UserFilter::whereFilterableType(\App\Models\Profile::class)
             ->whereFilterType('block')
             ->whereFilterableId($request->user()->profile_id)
             ->pluck('user_id');
@@ -654,7 +654,7 @@ class DirectMessageController extends Controller
             [
                 'user_id' => $pid,
                 'filterable_id' => $fid,
-                'filterable_type' => 'App\Profile',
+                'filterable_type' => \App\Models\Profile::class,
                 'filter_type' => 'dm.mute',
             ]
         );
@@ -676,7 +676,7 @@ class DirectMessageController extends Controller
 
         $f = UserFilter::whereUserId($pid)
             ->whereFilterableId($fid)
-            ->whereFilterableType('App\Profile')
+            ->whereFilterableType(\App\Models\Profile::class)
             ->whereFilterType('dm.mute')
             ->firstOrFail();
 

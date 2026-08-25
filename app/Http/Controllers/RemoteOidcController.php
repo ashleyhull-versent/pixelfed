@@ -7,7 +7,7 @@ use App\Rules\EmailNotBanned;
 use App\Rules\PixelfedUsername;
 use App\Services\EmailService;
 use App\Services\UserOidcService;
-use App\User;
+use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -46,7 +46,7 @@ class RemoteOidcController extends Controller
         abort_unless($request->input('state'), 400);
         abort_unless($request->input('code'), 400);
 
-        abort_unless(hash_equals((string)$request->session()->pull('oauth2state'), (string)$request->input('state')), 400, 'invalid state');
+        abort_unless(hash_equals((string) $request->session()->pull('oauth2state'), (string) $request->input('state')), 400, 'invalid state');
 
         $accessToken = $provider->getAccessToken('authorization_code', [
             'code' => $request->get('code'),

@@ -2,7 +2,7 @@
 
 namespace App\Jobs\InternalPipeline;
 
-use App\Notification;
+use App\Models\Notification;
 use App\Services\NotificationService;
 use Cache;
 use Illuminate\Bus\Queueable;

@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Services\EmailService;
-use App\User;
+use App\Models\User;
 use Illuminate\Console\Command;
 
 class BannedEmailCheck extends Command

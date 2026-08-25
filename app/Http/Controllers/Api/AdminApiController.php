@@ -2,19 +2,19 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\AccountInterstitial;
+use App\Models\AccountInterstitial;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AdminInstance;
 use App\Http\Resources\AdminUser;
-use App\Instance;
+use App\Models\Instance;
 use App\Jobs\DeletePipeline\DeleteAccountPipeline;
 use App\Jobs\DeletePipeline\DeleteRemoteProfilePipeline;
 use App\Jobs\StatusPipeline\StatusDelete;
 use App\Models\Conversation;
 use App\Models\RemoteReport;
-use App\Notification;
-use App\Profile;
-use App\Report;
+use App\Models\Notification;
+use App\Models\Profile;
+use App\Models\Report;
 use App\Services\AccountService;
 use App\Services\AdminStatsService;
 use App\Services\ConfigCacheService;
@@ -25,8 +25,8 @@ use App\Services\NotificationService;
 use App\Services\PublicTimelineService;
 use App\Services\SnowflakeService;
 use App\Services\StatusService;
-use App\Status;
-use App\User;
+use App\Models\Status;
+use App\Models\User;
 use Cache;
 use DB;
 use Illuminate\Http\Request;
@@ -77,7 +77,7 @@ class AdminApiController extends Controller
                     'item_type' => $report->item_type,
                     'created_at' => $report->created_at,
                 ];
-                if ($report->item_type === 'App\\Status') {
+                if ($report->item_type === \App\Models\Status::class) {
                     $status = StatusService::get($report->item_id, false);
                     if (! $status) {
                         return;
@@ -138,7 +138,7 @@ class AdminApiController extends Controller
             ModLogService::boot()
                 ->objectUid($profile->id)
                 ->objectId($appeal->status->id)
-                ->objectType('App\Status::class')
+                ->objectType('App\Models\Status::class')
                 ->user($request->user())
                 ->action('admin.status.delete')
                 ->accessLevel('admin')
@@ -158,7 +158,7 @@ class AdminApiController extends Controller
             ModLogService::boot()
                 ->objectUid($profile->id)
                 ->objectId($profile->id)
-                ->objectType('App\User::class')
+                ->objectType('App\Models\User::class')
                 ->user($request->user())
                 ->action('admin.user.delete')
                 ->accessLevel('admin')
@@ -172,7 +172,7 @@ class AdminApiController extends Controller
 
         if ($action == 'dismiss-all') {
             AccountInterstitial::whereType('post.autospam')
-                ->whereItemType('App\Status')
+                ->whereItemType(\App\Models\Status::class)
                 ->whereNull('appeal_handled_at')
                 ->whereUserId($appeal->user_id)
                 ->update(['appeal_handled_at' => $now, 'is_spam' => true]);
@@ -213,7 +213,7 @@ class AdminApiController extends Controller
 
         if ($action == 'approve-all') {
             AccountInterstitial::whereType('post.autospam')
-                ->whereItemType('App\Status')
+                ->whereItemType(\App\Models\Status::class)
                 ->whereNull('appeal_handled_at')
                 ->whereUserId($appeal->user_id)
                 ->get()
@@ -272,7 +272,7 @@ class AdminApiController extends Controller
                     $r['reported_by_account'] = AccountService::get($report->profile_id, true);
                 }
 
-                if ($report->object_type === 'App\\Status') {
+                if ($report->object_type === \App\Models\Status::class) {
                     $status = StatusService::get($report->object_id, false);
                     if (! $status) {
                         return;
@@ -285,7 +285,7 @@ class AdminApiController extends Controller
                     }
                 }
 
-                if ($report->object_type === 'App\\Profile') {
+                if ($report->object_type === \App\Models\Profile::class) {
                     $acct = AccountService::get($report->object_id, true);
                     if ($acct) {
                         $r['account'] = $acct;
@@ -569,7 +569,7 @@ class AdminApiController extends Controller
             ModLogService::boot()
                 ->objectUid($profile->id)
                 ->objectId($profile->id)
-                ->objectType('App\Profile::class')
+                ->objectType('App\Models\Profile::class')
                 ->user($request->user())
                 ->action('admin.user.delete')
                 ->accessLevel('admin')
@@ -619,7 +619,7 @@ class AdminApiController extends Controller
             ModLogService::boot()
                 ->objectUid($user->id)
                 ->objectId($user->id)
-                ->objectType('App\User::class')
+                ->objectType('App\Models\User::class')
                 ->user($request->user())
                 ->action('admin.user.moderate')
                 ->metadata([
@@ -632,7 +632,7 @@ class AdminApiController extends Controller
             ModLogService::boot()
                 ->objectUid($profile->id)
                 ->objectId($profile->id)
-                ->objectType('App\Profile::class')
+                ->objectType('App\Models\Profile::class')
                 ->user($request->user())
                 ->action('admin.user.moderate')
                 ->metadata([
@@ -647,7 +647,7 @@ class AdminApiController extends Controller
             ModLogService::boot()
                 ->objectUid($profile->id)
                 ->objectId($profile->id)
-                ->objectType('App\Profile::class')
+                ->objectType('App\Models\Profile::class')
                 ->user($request->user())
                 ->action('admin.user.moderate')
                 ->metadata([
@@ -662,7 +662,7 @@ class AdminApiController extends Controller
             ModLogService::boot()
                 ->objectUid($profile->id)
                 ->objectId($profile->id)
-                ->objectType('App\Profile::class')
+                ->objectType('App\Models\Profile::class')
                 ->user($request->user())
                 ->action('admin.user.moderate')
                 ->metadata([
@@ -680,7 +680,7 @@ class AdminApiController extends Controller
             ModLogService::boot()
                 ->objectUid($user->id)
                 ->objectId($user->id)
-                ->objectType('App\User::class')
+                ->objectType('App\Models\User::class')
                 ->user($request->user())
                 ->action('admin.user.moderate')
                 ->metadata([

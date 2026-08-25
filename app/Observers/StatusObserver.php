@@ -7,7 +7,7 @@ use App\Jobs\HomeFeedPipeline\FeedRemoveRemotePipeline;
 use App\Models\ImportPost;
 use App\Services\ImportService;
 use App\Services\ProfileStatusService;
-use App\Status;
+use App\Models\Status;
 use Cache;
 
 class StatusObserver

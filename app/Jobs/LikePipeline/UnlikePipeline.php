@@ -2,8 +2,8 @@
 
 namespace App\Jobs\LikePipeline;
 
-use App\Like;
-use App\Notification;
+use App\Models\Like;
+use App\Models\Notification;
 use App\Services\StatusService;
 use App\Transformer\ActivityPub\Verb\UndoLike as LikeTransformer;
 use App\Util\ActivityPub\Helpers;
@@ -71,7 +71,7 @@ class UnlikePipeline implements ShouldQueue
                 ->whereActorId($actor->id)
                 ->whereAction('like')
                 ->whereItemId($status->id)
-                ->whereItemType('App\Status')
+                ->whereItemType(\App\Models\Status::class)
                 ->chunkById(100, function ($notifications) {
                     foreach ($notifications as $notification) {
                         $notification->forceDelete();

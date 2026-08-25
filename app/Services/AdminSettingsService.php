@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Services\Internal\BeagleService;
-use App\User;
+use App\Models\User;
 use Illuminate\Support\Str;
 
 class AdminSettingsService

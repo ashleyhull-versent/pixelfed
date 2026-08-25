@@ -2,9 +2,9 @@
 
 namespace App\Transformer\Api;
 
-use App\FollowRequest;
+use App\Models\FollowRequest;
 use App\Models\UserDomainBlock;
-use App\Profile;
+use App\Models\Profile;
 use Auth;
 use League\Fractal;
 

@@ -71,10 +71,10 @@
 				</div>
 				<div class="card-body">
 					<p>
-						Total Reports: <span class="font-weight-bold text-danger">{{App\Report::whereReportedProfileId($report->reportedUser->id)->count()}}</span>
+						Total Reports: <span class="font-weight-bold text-danger">{{App\Models\Report::whereReportedProfileId($report->reportedUser->id)->count()}}</span>
 					</p>
 					<p>
-						Total Warnings: <span class="font-weight-bold text-danger">{{App\AccountInterstitial::whereUserId($report->reportedUser->user_id)->count()}}</span>
+						Total Warnings: <span class="font-weight-bold text-danger">{{App\Models\AccountInterstitial::whereUserId($report->reportedUser->user_id)->count()}}</span>
 					</p>
 					<p class="">
 						Status Count: <span class="font-weight-bold">{{$report->reportedUser->status_count}}</span>

@@ -2,8 +2,8 @@
 
 namespace App\Jobs\GroupPipeline;
 
-use App\Like;
-use App\Notification;
+use App\Models\Like;
+use App\Models\Notification;
 use App\Services\StatusService;
 use App\Transformer\ActivityPub\Verb\UndoLike as LikeTransformer;
 use App\Util\ActivityPub\Helpers;
@@ -73,7 +73,7 @@ class UnlikePipeline implements ShouldQueue
             ->whereActorId($actor->id)
             ->whereAction('group:like')
             ->whereItemId($status->id)
-            ->whereItemType('App\Status')
+            ->whereItemType(\App\Models\Status::class)
             ->first();
 
         if ($exists) {

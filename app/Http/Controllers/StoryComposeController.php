@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\DirectMessage;
+use App\Models\DirectMessage;
 use App\Jobs\StoryPipeline\StoryDelete;
 use App\Jobs\StoryPipeline\StoryFanout;
 use App\Jobs\StoryPipeline\StoryReactionDeliver;
@@ -10,15 +10,15 @@ use App\Jobs\StoryPipeline\StoryReplyDeliver;
 use App\Models\Conversation;
 use App\Models\Poll;
 use App\Models\PollVote;
-use App\Notification;
-use App\Report;
+use App\Models\Notification;
+use App\Models\Report;
 use App\Services\FollowerService;
 use App\Services\MediaPathService;
 use App\Services\StoryIndexService;
 use App\Services\StoryService;
 use App\Services\UserRoleService;
-use App\Status;
-use App\Story;
+use App\Models\Status;
+use App\Models\Story;
 use App\Util\Media\ImageDriverManager;
 use FFMpeg;
 use Illuminate\Http\Request;
@@ -460,7 +460,7 @@ class StoryComposeController extends Controller
         abort_if(! FollowerService::follows($pid, $story->profile_id), 422, 'Cannot report a story from an account you do not follow');
 
         if (Report::whereProfileId($pid)
-            ->whereObjectType('App\Story')
+            ->whereObjectType(\App\Models\Story::class)
             ->whereObjectId($story->id)
             ->exists()
         ) {
@@ -474,7 +474,7 @@ class StoryComposeController extends Controller
         $report->profile_id = $pid;
         $report->user_id = $request->user()->id;
         $report->object_id = $story->id;
-        $report->object_type = 'App\Story';
+        $report->object_type = \App\Models\Story::class;
         $report->reported_profile_id = $story->profile_id;
         $report->type = $type;
         $report->message = null;
@@ -550,7 +550,7 @@ class StoryComposeController extends Controller
             $n->profile_id = $dm->to_id;
             $n->actor_id = $dm->from_id;
             $n->item_id = $dm->id;
-            $n->item_type = 'App\DirectMessage';
+            $n->item_type = \App\Models\DirectMessage::class;
             $n->action = 'story:react';
             $n->save();
         } else {
@@ -627,7 +627,7 @@ class StoryComposeController extends Controller
             $n->profile_id = $dm->to_id;
             $n->actor_id = $dm->from_id;
             $n->item_id = $dm->id;
-            $n->item_type = 'App\DirectMessage';
+            $n->item_type = \App\Models\DirectMessage::class;
             $n->action = 'story:comment';
             $n->save();
         } else {

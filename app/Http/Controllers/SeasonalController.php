@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\AccountLog;
-use App\Follower;
-use App\Like;
-use App\Status;
-use App\StatusHashtag;
+use App\Models\AccountLog;
+use App\Models\Follower;
+use App\Models\Like;
+use App\Models\Status;
+use App\Models\StatusHashtag;
 use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -225,7 +225,7 @@ class SeasonalController extends Controller
 
         $log = AccountLog::firstOrCreate([
             [
-                'item_type' => 'App\User',
+                'item_type' => \App\Models\User::class,
                 'item_id' => $user->id,
                 'user_id' => $user->id,
                 'action' => 'seasonal.my2020.view',

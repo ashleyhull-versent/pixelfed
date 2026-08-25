@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Avatar;
+use App\Models\Avatar;
 use App\Jobs\AvatarPipeline\AvatarStorageCleanup;
 use Cache;
 use Illuminate\Console\Command;

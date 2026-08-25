@@ -11,7 +11,7 @@ namespace App\Util\Lexer;
 
 use App\Services\AutolinkService;
 use App\Services\TrendingHashtagService;
-use App\Status;
+use App\Models\Status;
 
 /**
  * Twitter Extractor Class.

@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Mail\UserInviteMail;
 use App\Services\EmailService;
-use App\User;
-use App\UserInvite;
+use App\Models\User;
+use App\Models\UserInvite;
 use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;

@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Instance;
+use App\Models\Instance;
 use App\Jobs\InstancePipeline\FetchNodeinfoPipeline;
 use App\Services\InstanceService;
 use Illuminate\Console\Command;

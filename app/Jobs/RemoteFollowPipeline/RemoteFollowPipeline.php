@@ -3,7 +3,7 @@
 namespace App\Jobs\RemoteFollowPipeline;
 
 use App\Jobs\AvatarPipeline\CreateAvatar;
-use App\Profile;
+use App\Models\Profile;
 use App\Services\SanitizeService;
 use GuzzleHttp\Client;
 use HttpSignatures\Context;

@@ -2,11 +2,11 @@
 
 namespace App\Jobs\CommentPipeline;
 
-use App\Notification;
+use App\Models\Notification;
 use App\Services\NotificationService;
 use App\Services\StatusService;
-use App\Status;
-use App\UserFilter;
+use App\Models\Status;
+use App\Models\UserFilter;
 use Cache;
 use DB;
 use Illuminate\Bus\Queueable;
@@ -106,7 +106,7 @@ class CommentPipeline implements ShouldQueue
         }
 
         $filtered = UserFilter::whereUserId($target->id)
-            ->whereFilterableType('App\Profile')
+            ->whereFilterableType(\App\Models\Profile::class)
             ->whereIn('filter_type', ['mute', 'block'])
             ->whereFilterableId($actor->id)
             ->exists();
@@ -122,7 +122,7 @@ class CommentPipeline implements ShouldQueue
                 $notification->actor_id = $actor->id;
                 $notification->action = 'comment';
                 $notification->item_id = $comment->id;
-                $notification->item_type = "App\Status";
+                $notification->item_type = \App\Models\Status::class;
                 $notification->save();
 
                 NotificationService::setNotification($notification);

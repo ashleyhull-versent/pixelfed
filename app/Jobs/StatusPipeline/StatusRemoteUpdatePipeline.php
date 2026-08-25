@@ -2,13 +2,13 @@
 
 namespace App\Jobs\StatusPipeline;
 
-use App\Media;
+use App\Models\Media;
 use App\Models\StatusEdit;
-use App\ModLog;
-use App\Profile;
+use App\Models\ModLog;
+use App\Models\Profile;
 use App\Services\SanitizeService;
 use App\Services\StatusService;
-use App\Status;
+use App\Models\Status;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -155,7 +155,7 @@ class StatusRemoteUpdatePipeline implements ShouldQueue
         if (isset($activity['sensitive'])) {
             if ((bool) $activity['sensitive'] == false) {
                 $status->is_nsfw = false;
-                $exists = ModLog::whereObjectType('App\Status::class')
+                $exists = ModLog::whereObjectType('App\Models\Status::class')
                     ->whereObjectId($status->id)
                     ->whereAction('admin.status.moderate')
                     ->exists();

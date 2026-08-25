@@ -2,14 +2,14 @@
 
 namespace App\Jobs\GroupPipeline;
 
-use App\Hashtag;
+use App\Models\Hashtag;
 use App\Jobs\MentionPipeline\MentionPipeline;
-use App\Mention;
+use App\Models\Mention;
 use App\Models\GroupPost;
 use App\Models\GroupPostHashtag;
-use App\Profile;
+use App\Models\Profile;
 use App\Services\StatusService;
-use App\Status;
+use App\Models\Status;
 use App\Util\Lexer\Autolink;
 use App\Util\Lexer\Extractor;
 use DB;

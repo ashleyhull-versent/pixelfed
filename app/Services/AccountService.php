@@ -3,11 +3,11 @@
 namespace App\Services;
 
 use App\Models\UserDomainBlock;
-use App\Profile;
-use App\Status;
+use App\Models\Profile;
+use App\Models\Status;
 use App\Transformer\Api\AccountTransformer;
-use App\User;
-use App\UserSetting;
+use App\Models\User;
+use App\Models\UserSetting;
 use Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;

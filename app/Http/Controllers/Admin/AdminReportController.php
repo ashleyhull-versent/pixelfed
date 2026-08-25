@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\AccountInterstitial;
+use App\Models\AccountInterstitial;
 use App\Http\Resources\Admin\AdminModeratedProfileResource;
 use App\Http\Resources\AdminRemoteReport;
 use App\Http\Resources\AdminReport;
@@ -14,18 +14,18 @@ use App\Jobs\StatusPipeline\StatusDelete;
 use App\Jobs\StoryPipeline\StoryDelete;
 use App\Models\ModeratedProfile;
 use App\Models\RemoteReport;
-use App\Notification;
-use App\Profile;
-use App\Report;
+use App\Models\Notification;
+use App\Models\Profile;
+use App\Models\Report;
 use App\Services\AccountService;
 use App\Services\ModLogService;
 use App\Services\NetworkTimelineService;
 use App\Services\NotificationService;
 use App\Services\PublicTimelineService;
 use App\Services\StatusService;
-use App\Status;
-use App\Story;
-use App\User;
+use App\Models\Status;
+use App\Models\Story;
+use App\Models\User;
 use App\Util\ActivityPub\Helpers;
 use Cache;
 use Carbon\Carbon;
@@ -230,7 +230,7 @@ trait AdminReportController
 
         AccountInterstitial::chunk(500, function ($reports) {
             foreach ($reports as $report) {
-                if ($report->item_type != 'App\Status') {
+                if ($report->item_type != \App\Models\Status::class) {
                     continue;
                 }
 
@@ -300,7 +300,7 @@ trait AdminReportController
             ModLogService::boot()
                 ->objectUid($user->id)
                 ->objectId($user->id)
-                ->objectType('App\User::class')
+                ->objectType('App\Models\User::class')
                 ->user($request->user())
                 ->action('admin.user.delete')
                 ->accessLevel('admin')
@@ -326,7 +326,7 @@ trait AdminReportController
 
         if ($action == 'dismiss-all') {
             AccountInterstitial::whereType('post.autospam')
-                ->whereItemType('App\Status')
+                ->whereItemType(\App\Models\Status::class)
                 ->whereNull('appeal_handled_at')
                 ->whereUserId($appeal->user_id)
                 ->update(['appeal_handled_at' => $now, 'is_spam' => true]);
@@ -339,7 +339,7 @@ trait AdminReportController
 
         if ($action == 'approve-all') {
             AccountInterstitial::whereType('post.autospam')
-                ->whereItemType('App\Status')
+                ->whereItemType(\App\Models\Status::class)
                 ->whereNull('appeal_handled_at')
                 ->whereUserId($appeal->user_id)
                 ->get()
@@ -365,7 +365,7 @@ trait AdminReportController
 
         if ($action == 'mark-spammer') {
             AccountInterstitial::whereType('post.autospam')
-                ->whereItemType('App\Status')
+                ->whereItemType(\App\Models\Status::class)
                 ->whereNull('appeal_handled_at')
                 ->whereUserId($appeal->user_id)
                 ->update(['appeal_handled_at' => $now, 'is_spam' => true]);
@@ -738,7 +738,7 @@ trait AdminReportController
                 ModLogService::boot()
                     ->objectUid($profile->id)
                     ->objectId($report->object_id)
-                    ->objectType('App\Story::class')
+                    ->objectType('App\Models\Story::class')
                     ->user(request()->user())
                     ->action('admin.user.moderate')
                     ->metadata([
@@ -766,7 +766,7 @@ trait AdminReportController
                 ModLogService::boot()
                     ->objectUid($profile->id)
                     ->objectId($report->object_id)
-                    ->objectType('App\Story::class')
+                    ->objectType('App\Models\Story::class')
                     ->user(request()->user())
                     ->action('admin.user.moderate')
                     ->metadata([
@@ -777,7 +777,7 @@ trait AdminReportController
                     ->save();
 
                 Report::where('reported_profile_id', $profile->id)
-                    ->whereObjectType('App\Story')
+                    ->whereObjectType(\App\Models\Story::class)
                     ->whereNull('admin_seen')
                     ->update([
                         'admin_seen' => now(),
@@ -803,9 +803,9 @@ trait AdminReportController
                 return [200];
 
             case 'nsfw':
-                if ($report->object_type === 'App\Profile') {
+                if ($report->object_type === \App\Models\Profile::class) {
                     $profile = Profile::find($report->object_id);
-                } elseif ($report->object_type === 'App\Status') {
+                } elseif ($report->object_type === \App\Models\Status::class) {
                     $status = Status::find($report->object_id);
                     if (! $status) {
                         return [200];
@@ -842,7 +842,7 @@ trait AdminReportController
                 ModLogService::boot()
                     ->objectUid($profile->id)
                     ->objectId($profile->id)
-                    ->objectType('App\Profile::class')
+                    ->objectType('App\Models\Profile::class')
                     ->user(request()->user())
                     ->action('admin.user.moderate')
                     ->metadata([
@@ -862,9 +862,9 @@ trait AdminReportController
                 return [200];
 
             case 'unlist':
-                if ($report->object_type === 'App\Profile') {
+                if ($report->object_type === \App\Models\Profile::class) {
                     $profile = Profile::find($report->object_id);
-                } elseif ($report->object_type === 'App\Status') {
+                } elseif ($report->object_type === \App\Models\Status::class) {
                     $status = Status::find($report->object_id);
                     if (! $status) {
                         return [200];
@@ -902,7 +902,7 @@ trait AdminReportController
                 ModLogService::boot()
                     ->objectUid($profile->id)
                     ->objectId($profile->id)
-                    ->objectType('App\Profile::class')
+                    ->objectType('App\Models\Profile::class')
                     ->user(request()->user())
                     ->action('admin.user.moderate')
                     ->metadata([
@@ -921,9 +921,9 @@ trait AdminReportController
                 return [200];
 
             case 'private':
-                if ($report->object_type === 'App\Profile') {
+                if ($report->object_type === \App\Models\Profile::class) {
                     $profile = Profile::find($report->object_id);
-                } elseif ($report->object_type === 'App\Status') {
+                } elseif ($report->object_type === \App\Models\Status::class) {
                     $status = Status::find($report->object_id);
                     if (! $status) {
                         return [200];
@@ -961,7 +961,7 @@ trait AdminReportController
                 ModLogService::boot()
                     ->objectUid($profile->id)
                     ->objectId($profile->id)
-                    ->objectType('App\Profile::class')
+                    ->objectType('App\Models\Profile::class')
                     ->user(request()->user())
                     ->action('admin.user.moderate')
                     ->metadata([
@@ -984,9 +984,9 @@ trait AdminReportController
                     abort(404);
                 }
 
-                if ($report->object_type === 'App\Profile') {
+                if ($report->object_type === \App\Models\Profile::class) {
                     $profile = Profile::find($report->object_id);
-                } elseif ($report->object_type === 'App\Status') {
+                } elseif ($report->object_type === \App\Models\Status::class) {
                     $status = Status::find($report->object_id);
                     if (! $status) {
                         return [200];
@@ -1027,7 +1027,7 @@ trait AdminReportController
                 ModLogService::boot()
                     ->objectUid($profile->id)
                     ->objectId($profile->id)
-                    ->objectType('App\Profile::class')
+                    ->objectType('App\Models\Profile::class')
                     ->user(request()->user())
                     ->action('admin.user.delete')
                     ->accessLevel('admin')
@@ -1090,7 +1090,7 @@ trait AdminReportController
                 ModLogService::boot()
                     ->objectUid($status->profile_id)
                     ->objectId($status->profile_id)
-                    ->objectType('App\Status::class')
+                    ->objectType('App\Models\Status::class')
                     ->user(request()->user())
                     ->action('admin.status.moderate')
                     ->metadata([
@@ -1127,7 +1127,7 @@ trait AdminReportController
                 ModLogService::boot()
                     ->objectUid($status->profile_id)
                     ->objectId($status->profile_id)
-                    ->objectType('App\Status::class')
+                    ->objectType('App\Models\Status::class')
                     ->user(request()->user())
                     ->action('admin.status.moderate')
                     ->metadata([
@@ -1165,7 +1165,7 @@ trait AdminReportController
                 ModLogService::boot()
                     ->objectUid($status->profile_id)
                     ->objectId($status->profile_id)
-                    ->objectType('App\Status::class')
+                    ->objectType('App\Models\Status::class')
                     ->user(request()->user())
                     ->action('admin.status.moderate')
                     ->metadata([
@@ -1297,7 +1297,7 @@ trait AdminReportController
 
         if ($action == 'mark-all-read') {
             AccountInterstitial::whereType('post.autospam')
-                ->whereItemType('App\Status')
+                ->whereItemType(\App\Models\Status::class)
                 ->whereNull('appeal_handled_at')
                 ->whereUserId($appeal->user_id)
                 ->update([
@@ -1308,7 +1308,7 @@ trait AdminReportController
 
         if ($action == 'mark-all-not-spam') {
             AccountInterstitial::whereType('post.autospam')
-                ->whereItemType('App\Status')
+                ->whereItemType(\App\Models\Status::class)
                 ->whereUserId($appeal->user_id)
                 ->get()
                 ->each(function ($report) use ($meta) {
@@ -1356,7 +1356,7 @@ trait AdminReportController
             ModLogService::boot()
                 ->objectUid($user->id)
                 ->objectId($user->id)
-                ->objectType('App\User::class')
+                ->objectType('App\Models\User::class')
                 ->user(request()->user())
                 ->action('admin.user.delete')
                 ->accessLevel('admin')
@@ -1524,7 +1524,7 @@ trait AdminReportController
             ->user(request()->user())
             ->objectUid($user ? $user->id : null)
             ->objectId($report->id)
-            ->objectType('App\Report::class')
+            ->objectType('App\Models\Report::class')
             ->action('admin.report.moderate')
             ->metadata([
                 'action' => $request->input('action'),

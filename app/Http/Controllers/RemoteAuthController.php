@@ -8,7 +8,7 @@ use App\Services\Account\RemoteAuthService;
 use App\Services\EmailService;
 use App\Services\MediaStorageService;
 use App\Services\SanitizeService;
-use App\User;
+use App\Models\User;
 use App\Util\ActivityPub\Helpers;
 use App\Util\Lexer\RestrictedNames;
 use Illuminate\Auth\Events\Registered;

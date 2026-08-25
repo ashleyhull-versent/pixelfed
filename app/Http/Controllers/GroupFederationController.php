@@ -6,7 +6,7 @@ use App\Models\Group;
 use App\Models\GroupPost;
 use App\Models\InstanceActor;
 use App\Services\MediaService;
-use App\Status;
+use App\Models\Status;
 use App\Util\Lexer\Autolink;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;

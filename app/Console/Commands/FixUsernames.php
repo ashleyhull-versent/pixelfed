@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Profile;
-use App\User;
+use App\Models\Profile;
+use App\Models\User;
 use App\Util\Lexer\RestrictedNames;
 use DB;
 use Illuminate\Console\Command;

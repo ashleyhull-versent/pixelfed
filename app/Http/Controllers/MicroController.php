@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Status;
+use App\Models\Status;
 use Auth;
 use DB;
 use Illuminate\Http\Request;
